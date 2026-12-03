@@ -1,0 +1,28 @@
+meta {
+  name: 05 - POST Item Invalid (422)
+  type: http
+  seq: 5
+}
+
+post {
+  url: http://localhost:3000/api/v1/item
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "judul": "ab",
+    "kategori": "transportasi",
+    "deskripsi": ""
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body.status: eq 422
+}
