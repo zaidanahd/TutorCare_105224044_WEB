@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Opsi modul sebelumnya
   turbopack: {
     rules: {
       "*.css": {
@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // Modul 9: Cache Components
+  cacheComponents: true,
+  partialPrefetching: true,
 };
 
 export default nextConfig;

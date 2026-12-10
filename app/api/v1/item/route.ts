@@ -1,4 +1,5 @@
 import type { NextRequest } from "next/server";
+import { revalidateTag } from "next/cache";
 import { z } from "zod";
 import { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
@@ -6,9 +7,9 @@ import { bacaJson, galatValidasi, problem } from "@/lib/api/problem";
 import { skemaItemBaru, skemaKueriItem } from "@/lib/skema";
 
 // GET /api/v1/item?halaman=1&batas=10&kategori=energi
-export async function GET(request: NextRequest) {
+export async function GET(request: NextRequest | Request) {
   const kueri = skemaKueriItem.safeParse(
-    Object.fromEntries(request.nextUrl.searchParams),
+    Object.fromEntries(new URL(request.url).searchParams),
   );
   if (!kueri.success) {
     return problem(400, "Bad Request", {
@@ -43,6 +44,7 @@ export async function POST(request: Request) {
 
   try {
     const item = await prisma.item.create({ data: hasil.data });
+    revalidateTag("item", "max");
     return Response.json(item, {
       status: 201,
       headers: { Location: `/api/v1/item/${item.id}` },
