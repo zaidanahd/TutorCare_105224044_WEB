@@ -1,14 +1,14 @@
 "use client";
 
 import { useActionState } from "react";
-import { simpanItem } from "@/app/katalog/actions";
+import { buatItem } from "@/app/dasbor/actions";
 import type { StatusForm } from "@/lib/status-form";
 
 const awal: StatusForm = {};
 const kolom = "mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-800 shadow-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600";
 
 export default function FormItem() {
-  const [status, aksi, pending] = useActionState(simpanItem, awal);
+  const [status, aksi, pending] = useActionState(buatItem, awal);
   const g = status.galat;
   const n = status.nilai;
 

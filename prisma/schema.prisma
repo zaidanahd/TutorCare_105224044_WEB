@@ -19,24 +19,28 @@ enum Kategori {
 }
 
 model Item {
-  id         Int       @id @default(autoincrement())
-  judul      String    @unique
+  id         Int      @id @default(autoincrement())
+  judul      String   @unique
   kategori   Kategori
   deskripsi  String
-  tersedia   Boolean   @default(true)
+  tersedia   Boolean  @default(true)
   gambar     String?
-  dibuatPada DateTime  @default(now())
+  dibuatPada DateTime @default(now())
+  pemilikId  String?
+  pemilik    User?    @relation(fields: [pemilikId], references: [id], onDelete: Cascade)
   ulasan     Ulasan[]
+
+  @@index([pemilikId])
 }
 
 model Ulasan {
-  id         Int       @id @default(autoincrement())
+  id         Int      @id @default(autoincrement())
   nama       String
   nilai      Int
   komentar   String
-  dibuatPada DateTime  @default(now())
+  dibuatPada DateTime @default(now())
   itemId     Int
-  item       Item      @relation(fields: [itemId], references: [id], onDelete: Restrict)
+  item       Item     @relation(fields: [itemId], references: [id], onDelete: Restrict)
 
   @@unique([itemId, nama])
 }
@@ -50,35 +54,100 @@ enum ModaBelajar {
 }
 
 model Tutor {
-  id              Int          @id @default(autoincrement())
+  id              Int         @id @default(autoincrement())
   nama            String
   mataPelajaran   String
-  jenjang         String       @default("SMP & SMA")
-  moda            ModaBelajar  @default(Hybrid)
+  jenjang         String      @default("SMP & SMA")
+  moda            ModaBelajar @default(Hybrid)
   tarifPerJam     Int
-  rating          Float        @default(5.0)
-  pengalamanTahun Int          @default(3)
+  rating          Float       @default(5.0)
+  pengalamanTahun Int         @default(3)
   avatarUrl       String?
   bio             String
-  kontakWa        String       @default("081234567890")
-  tersedia        Boolean      @default(true)
-  createdAt       DateTime     @default(now())
-  updatedAt       DateTime     @updatedAt
+  kontakWa        String      @default("081234567890")
+  tersedia        Boolean     @default(true)
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
   bookings        Booking[]
 }
 
 model Booking {
-  id           Int         @id @default(autoincrement())
-  kodeBooking  String      @unique
+  id           Int      @id @default(autoincrement())
+  kodeBooking  String   @unique
   tutorId      Int
-  tutor        Tutor       @relation(fields: [tutorId], references: [id], onDelete: Cascade)
+  tutor        Tutor    @relation(fields: [tutorId], references: [id], onDelete: Cascade)
   namaSiswa    String
   kontakSiswa  String
-  jenjangSiswa String      @default("SMA")
+  jenjangSiswa String   @default("SMA")
   tanggalSesi  DateTime
-  durasiJam    Int         @default(2)
+  durasiJam    Int      @default(2)
   catatan      String?
-  status       String      @default("Menunggu Konfirmasi")
-  createdAt    DateTime    @default(now())
-  updatedAt    DateTime    @updatedAt
+  status       String   @default("Menunggu Konfirmasi")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model User {
+  id            String    @id
+  name          String
+  email         String
+  emailVerified Boolean   @default(false)
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  role          String?   @default("PENGGUNA")
+  sessions      Session[]
+  accounts      Account[]
+  items         Item[]
+
+  @@unique([email])
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([token])
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
 }
