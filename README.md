@@ -1,5 +1,14 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Stack Teknologi
+
+- **Framework:** Next.js `16.4.1` (App Router, Server Actions, Route Handlers, Cache Components)
+- **Bahasa & Runtime:** TypeScript `^5`, Node.js 24 LTS
+- **Basis Data & ORM:** PostgreSQL, Prisma ORM `^7.10.1` (`@prisma/adapter-pg`)
+- **Validasi:** Zod `^4.6.7`
+- **Autentikasi & Otorisasi:** Better Auth `1.7.30` (`better-auth@1.7.30`)
+- **Pengujian:** Vitest `5.1.2`
+
 ## Getting Started
 
 First, run the development server:

@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { TombolKeluar } from '@/components/TombolKeluar';
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -67,6 +68,27 @@ export default function Navbar() {
               >
                 + Jadi Tutor
               </Link>
+            </li>
+            <li>
+              <Link
+                href="/masuk"
+                aria-current={pathname === '/masuk' ? 'page' : undefined}
+                className={`text-sm font-semibold px-2.5 py-2 rounded-lg transition ${pathname === '/masuk' ? 'text-[#1f6feb] bg-[#eaf2ff]' : 'text-slate-600 hover:text-[#1f6feb]'}`}
+              >
+                Masuk
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/daftar"
+                aria-current={pathname === '/daftar' ? 'page' : undefined}
+                className={`text-sm font-semibold px-2.5 py-2 rounded-lg transition ${pathname === '/daftar' ? 'text-[#1f6feb] bg-[#eaf2ff]' : 'text-slate-600 hover:text-[#1f6feb]'}`}
+              >
+                Daftar
+              </Link>
+            </li>
+            <li>
+              <TombolKeluar />
             </li>
           </ul>
         </nav>

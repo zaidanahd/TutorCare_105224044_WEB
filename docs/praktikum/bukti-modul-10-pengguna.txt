@@ -1,0 +1,32 @@
+﻿=== 1. curl -i http://localhost:3000/api/v1/pengguna (Tanpa cookie -> 401) ===
+HTTP/1.1 401 Unauthorized
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+content-type: application/problem+json
+Date: Sun, 13 Dec 2026 06:06:50 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"type":"about:blank","title":"Unauthorized","status":401,"detail":"Autentikasi diperlukan."}
+
+=== 2. curl -i -b cookies-pengguna.txt http://localhost:3000/api/v1/pengguna (PENGGUNA -> 403) ===
+HTTP/1.1 403 Forbidden
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+content-type: application/problem+json
+Date: Sun, 13 Dec 2026 06:06:50 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"type":"about:blank","title":"Forbidden","status":403,"detail":"Anda tidak memiliki izin untuk melihat daftar pengguna."}
+
+=== 3. curl -i -b cookies-admin.txt http://localhost:3000/api/v1/pengguna (ADMIN -> 200) ===
+HTTP/1.1 200 OK
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+content-type: application/json
+Date: Sun, 13 Dec 2026 06:06:50 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"data":[{"id":"DdBLfCTEfGNMxb7Ihy3pPkEnzRfH52ns","name":"Pengguna A","email":"a@contoh.test","role":"PENGGUNA"},{"id":"DYsaTUpSOHGhmiJ9HRgvcuPL8MYBUkhc","name":"Pengguna B","email":"b@contoh.test","role":"PENGGUNA"},{"id":"pjJvTKfz2EzR3diciFBcELfLfXag8xpI","name":"Admin Utama","email":"admin@contoh.test","role":"ADMIN"},{"id":"Ru8az9BJI1z03TewMuOKbH5c5Y240j7t","name":"Penyusup","email":"penyusup@contoh.test","role":"PENGGUNA"}]}

@@ -7,6 +7,11 @@ vi.mock("next/cache", () => ({
   cacheTag: vi.fn(),
 }));
 
+const mockAmbilSesi = vi.fn();
+vi.mock("@/lib/dal", () => ({
+  ambilSesi: (...args: unknown[]) => mockAmbilSesi(...args),
+}));
+
 import { revalidateTag } from "next/cache";
 import { DELETE, GET, PATCH } from "@/app/api/v1/item/[id]/route";
 import { GET as GET_ULASAN } from "@/app/api/v1/item/[id]/ulasan/route";
@@ -24,6 +29,9 @@ const jsonPatch = (body: unknown): RequestInit => ({
 let id = "";
 
 beforeEach(async () => {
+  vi.clearAllMocks();
+  mockAmbilSesi.mockResolvedValue({ id: "admin-uji", peran: "ADMIN" });
+
   await prisma.ulasan.deleteMany();
   await prisma.item.deleteMany();
   const item = await prisma.item.create({
@@ -38,6 +46,20 @@ beforeEach(async () => {
 });
 
 describe("/api/v1/item/{id} dan /ulasan", () => {
+  it("mengembalikan 401 bila belum masuk", async () => {
+    mockAmbilSesi.mockResolvedValue(null);
+    expect((await GET(req(id), ctx(id))).status).toBe(401);
+    expect((await PATCH(req(id, jsonPatch({ tersedia: false })), ctx(id))).status).toBe(401);
+    expect((await DELETE(req(id, { method: "DELETE" }), ctx(id))).status).toBe(401);
+  });
+
+  it("mengembalikan 404 bila pengguna biasa mengakses item bukan miliknya", async () => {
+    mockAmbilSesi.mockResolvedValue({ id: "pengguna-lain", peran: "PENGGUNA" });
+    expect((await GET(req(id), ctx(id))).status).toBe(404);
+    expect((await PATCH(req(id, jsonPatch({ tersedia: false })), ctx(id))).status).toBe(404);
+    expect((await DELETE(req(id, { method: "DELETE" }), ctx(id))).status).toBe(404);
+  });
+
   it("GET 200 untuk item yang ada", async () => {
     const res = await GET(req(id), ctx(id));
     expect(res.status).toBe(200);

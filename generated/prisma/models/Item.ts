@@ -42,6 +42,7 @@ export type ItemMinAggregateOutputType = {
   tersedia: boolean | null
   gambar: string | null
   dibuatPada: Date | null
+  pemilikId: string | null
 }
 
 export type ItemMaxAggregateOutputType = {
@@ -52,6 +53,7 @@ export type ItemMaxAggregateOutputType = {
   tersedia: boolean | null
   gambar: string | null
   dibuatPada: Date | null
+  pemilikId: string | null
 }
 
 export type ItemCountAggregateOutputType = {
@@ -62,6 +64,7 @@ export type ItemCountAggregateOutputType = {
   tersedia: number
   gambar: number
   dibuatPada: number
+  pemilikId: number
   _all: number
 }
 
@@ -82,6 +85,7 @@ export type ItemMinAggregateInputType = {
   tersedia?: true
   gambar?: true
   dibuatPada?: true
+  pemilikId?: true
 }
 
 export type ItemMaxAggregateInputType = {
@@ -92,6 +96,7 @@ export type ItemMaxAggregateInputType = {
   tersedia?: true
   gambar?: true
   dibuatPada?: true
+  pemilikId?: true
 }
 
 export type ItemCountAggregateInputType = {
@@ -102,6 +107,7 @@ export type ItemCountAggregateInputType = {
   tersedia?: true
   gambar?: true
   dibuatPada?: true
+  pemilikId?: true
   _all?: true
 }
 
@@ -199,6 +205,7 @@ export type ItemGroupByOutputType = {
   tersedia: boolean
   gambar: string | null
   dibuatPada: Date
+  pemilikId: string | null
   _count: ItemCountAggregateOutputType | null
   _avg: ItemAvgAggregateOutputType | null
   _sum: ItemSumAggregateOutputType | null
@@ -232,6 +239,8 @@ export type ItemWhereInput = {
   tersedia?: Prisma.BoolFilter<"Item"> | boolean
   gambar?: Prisma.StringNullableFilter<"Item"> | string | null
   dibuatPada?: Prisma.DateTimeFilter<"Item"> | Date | string
+  pemilikId?: Prisma.StringNullableFilter<"Item"> | string | null
+  pemilik?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   ulasan?: Prisma.UlasanListRelationFilter
 }
 
@@ -243,6 +252,8 @@ export type ItemOrderByWithRelationInput = {
   tersedia?: Prisma.SortOrder
   gambar?: Prisma.SortOrderInput | Prisma.SortOrder
   dibuatPada?: Prisma.SortOrder
+  pemilikId?: Prisma.SortOrderInput | Prisma.SortOrder
+  pemilik?: Prisma.UserOrderByWithRelationInput
   ulasan?: Prisma.UlasanOrderByRelationAggregateInput
 }
 
@@ -257,6 +268,8 @@ export type ItemWhereUniqueInput = Prisma.AtLeast<{
   tersedia?: Prisma.BoolFilter<"Item"> | boolean
   gambar?: Prisma.StringNullableFilter<"Item"> | string | null
   dibuatPada?: Prisma.DateTimeFilter<"Item"> | Date | string
+  pemilikId?: Prisma.StringNullableFilter<"Item"> | string | null
+  pemilik?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   ulasan?: Prisma.UlasanListRelationFilter
 }, "id" | "judul">
 
@@ -268,6 +281,7 @@ export type ItemOrderByWithAggregationInput = {
   tersedia?: Prisma.SortOrder
   gambar?: Prisma.SortOrderInput | Prisma.SortOrder
   dibuatPada?: Prisma.SortOrder
+  pemilikId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ItemCountOrderByAggregateInput
   _avg?: Prisma.ItemAvgOrderByAggregateInput
   _max?: Prisma.ItemMaxOrderByAggregateInput
@@ -286,6 +300,7 @@ export type ItemScalarWhereWithAggregatesInput = {
   tersedia?: Prisma.BoolWithAggregatesFilter<"Item"> | boolean
   gambar?: Prisma.StringNullableWithAggregatesFilter<"Item"> | string | null
   dibuatPada?: Prisma.DateTimeWithAggregatesFilter<"Item"> | Date | string
+  pemilikId?: Prisma.StringNullableWithAggregatesFilter<"Item"> | string | null
 }
 
 export type ItemCreateInput = {
@@ -295,6 +310,7 @@ export type ItemCreateInput = {
   tersedia?: boolean
   gambar?: string | null
   dibuatPada?: Date | string
+  pemilik?: Prisma.UserCreateNestedOneWithoutItemsInput
   ulasan?: Prisma.UlasanCreateNestedManyWithoutItemInput
 }
 
@@ -306,6 +322,7 @@ export type ItemUncheckedCreateInput = {
   tersedia?: boolean
   gambar?: string | null
   dibuatPada?: Date | string
+  pemilikId?: string | null
   ulasan?: Prisma.UlasanUncheckedCreateNestedManyWithoutItemInput
 }
 
@@ -316,6 +333,7 @@ export type ItemUpdateInput = {
   tersedia?: Prisma.BoolFieldUpdateOperationsInput | boolean
   gambar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dibuatPada?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pemilik?: Prisma.UserUpdateOneWithoutItemsNestedInput
   ulasan?: Prisma.UlasanUpdateManyWithoutItemNestedInput
 }
 
@@ -327,6 +345,7 @@ export type ItemUncheckedUpdateInput = {
   tersedia?: Prisma.BoolFieldUpdateOperationsInput | boolean
   gambar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dibuatPada?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pemilikId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   ulasan?: Prisma.UlasanUncheckedUpdateManyWithoutItemNestedInput
 }
 
@@ -338,6 +357,7 @@ export type ItemCreateManyInput = {
   tersedia?: boolean
   gambar?: string | null
   dibuatPada?: Date | string
+  pemilikId?: string | null
 }
 
 export type ItemUpdateManyMutationInput = {
@@ -357,6 +377,7 @@ export type ItemUncheckedUpdateManyInput = {
   tersedia?: Prisma.BoolFieldUpdateOperationsInput | boolean
   gambar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dibuatPada?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pemilikId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ItemCountOrderByAggregateInput = {
@@ -367,6 +388,7 @@ export type ItemCountOrderByAggregateInput = {
   tersedia?: Prisma.SortOrder
   gambar?: Prisma.SortOrder
   dibuatPada?: Prisma.SortOrder
+  pemilikId?: Prisma.SortOrder
 }
 
 export type ItemAvgOrderByAggregateInput = {
@@ -381,6 +403,7 @@ export type ItemMaxOrderByAggregateInput = {
   tersedia?: Prisma.SortOrder
   gambar?: Prisma.SortOrder
   dibuatPada?: Prisma.SortOrder
+  pemilikId?: Prisma.SortOrder
 }
 
 export type ItemMinOrderByAggregateInput = {
@@ -391,6 +414,7 @@ export type ItemMinOrderByAggregateInput = {
   tersedia?: Prisma.SortOrder
   gambar?: Prisma.SortOrder
   dibuatPada?: Prisma.SortOrder
+  pemilikId?: Prisma.SortOrder
 }
 
 export type ItemSumOrderByAggregateInput = {
@@ -400,6 +424,16 @@ export type ItemSumOrderByAggregateInput = {
 export type ItemScalarRelationFilter = {
   is?: Prisma.ItemWhereInput
   isNot?: Prisma.ItemWhereInput
+}
+
+export type ItemListRelationFilter = {
+  every?: Prisma.ItemWhereInput
+  some?: Prisma.ItemWhereInput
+  none?: Prisma.ItemWhereInput
+}
+
+export type ItemOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type StringFieldUpdateOperationsInput = {
@@ -444,6 +478,48 @@ export type ItemUpdateOneRequiredWithoutUlasanNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ItemUpdateToOneWithWhereWithoutUlasanInput, Prisma.ItemUpdateWithoutUlasanInput>, Prisma.ItemUncheckedUpdateWithoutUlasanInput>
 }
 
+export type ItemCreateNestedManyWithoutPemilikInput = {
+  create?: Prisma.XOR<Prisma.ItemCreateWithoutPemilikInput, Prisma.ItemUncheckedCreateWithoutPemilikInput> | Prisma.ItemCreateWithoutPemilikInput[] | Prisma.ItemUncheckedCreateWithoutPemilikInput[]
+  connectOrCreate?: Prisma.ItemCreateOrConnectWithoutPemilikInput | Prisma.ItemCreateOrConnectWithoutPemilikInput[]
+  createMany?: Prisma.ItemCreateManyPemilikInputEnvelope
+  connect?: Prisma.ItemWhereUniqueInput | Prisma.ItemWhereUniqueInput[]
+}
+
+export type ItemUncheckedCreateNestedManyWithoutPemilikInput = {
+  create?: Prisma.XOR<Prisma.ItemCreateWithoutPemilikInput, Prisma.ItemUncheckedCreateWithoutPemilikInput> | Prisma.ItemCreateWithoutPemilikInput[] | Prisma.ItemUncheckedCreateWithoutPemilikInput[]
+  connectOrCreate?: Prisma.ItemCreateOrConnectWithoutPemilikInput | Prisma.ItemCreateOrConnectWithoutPemilikInput[]
+  createMany?: Prisma.ItemCreateManyPemilikInputEnvelope
+  connect?: Prisma.ItemWhereUniqueInput | Prisma.ItemWhereUniqueInput[]
+}
+
+export type ItemUpdateManyWithoutPemilikNestedInput = {
+  create?: Prisma.XOR<Prisma.ItemCreateWithoutPemilikInput, Prisma.ItemUncheckedCreateWithoutPemilikInput> | Prisma.ItemCreateWithoutPemilikInput[] | Prisma.ItemUncheckedCreateWithoutPemilikInput[]
+  connectOrCreate?: Prisma.ItemCreateOrConnectWithoutPemilikInput | Prisma.ItemCreateOrConnectWithoutPemilikInput[]
+  upsert?: Prisma.ItemUpsertWithWhereUniqueWithoutPemilikInput | Prisma.ItemUpsertWithWhereUniqueWithoutPemilikInput[]
+  createMany?: Prisma.ItemCreateManyPemilikInputEnvelope
+  set?: Prisma.ItemWhereUniqueInput | Prisma.ItemWhereUniqueInput[]
+  disconnect?: Prisma.ItemWhereUniqueInput | Prisma.ItemWhereUniqueInput[]
+  delete?: Prisma.ItemWhereUniqueInput | Prisma.ItemWhereUniqueInput[]
+  connect?: Prisma.ItemWhereUniqueInput | Prisma.ItemWhereUniqueInput[]
+  update?: Prisma.ItemUpdateWithWhereUniqueWithoutPemilikInput | Prisma.ItemUpdateWithWhereUniqueWithoutPemilikInput[]
+  updateMany?: Prisma.ItemUpdateManyWithWhereWithoutPemilikInput | Prisma.ItemUpdateManyWithWhereWithoutPemilikInput[]
+  deleteMany?: Prisma.ItemScalarWhereInput | Prisma.ItemScalarWhereInput[]
+}
+
+export type ItemUncheckedUpdateManyWithoutPemilikNestedInput = {
+  create?: Prisma.XOR<Prisma.ItemCreateWithoutPemilikInput, Prisma.ItemUncheckedCreateWithoutPemilikInput> | Prisma.ItemCreateWithoutPemilikInput[] | Prisma.ItemUncheckedCreateWithoutPemilikInput[]
+  connectOrCreate?: Prisma.ItemCreateOrConnectWithoutPemilikInput | Prisma.ItemCreateOrConnectWithoutPemilikInput[]
+  upsert?: Prisma.ItemUpsertWithWhereUniqueWithoutPemilikInput | Prisma.ItemUpsertWithWhereUniqueWithoutPemilikInput[]
+  createMany?: Prisma.ItemCreateManyPemilikInputEnvelope
+  set?: Prisma.ItemWhereUniqueInput | Prisma.ItemWhereUniqueInput[]
+  disconnect?: Prisma.ItemWhereUniqueInput | Prisma.ItemWhereUniqueInput[]
+  delete?: Prisma.ItemWhereUniqueInput | Prisma.ItemWhereUniqueInput[]
+  connect?: Prisma.ItemWhereUniqueInput | Prisma.ItemWhereUniqueInput[]
+  update?: Prisma.ItemUpdateWithWhereUniqueWithoutPemilikInput | Prisma.ItemUpdateWithWhereUniqueWithoutPemilikInput[]
+  updateMany?: Prisma.ItemUpdateManyWithWhereWithoutPemilikInput | Prisma.ItemUpdateManyWithWhereWithoutPemilikInput[]
+  deleteMany?: Prisma.ItemScalarWhereInput | Prisma.ItemScalarWhereInput[]
+}
+
 export type ItemCreateWithoutUlasanInput = {
   judul: string
   kategori: $Enums.Kategori
@@ -451,6 +527,7 @@ export type ItemCreateWithoutUlasanInput = {
   tersedia?: boolean
   gambar?: string | null
   dibuatPada?: Date | string
+  pemilik?: Prisma.UserCreateNestedOneWithoutItemsInput
 }
 
 export type ItemUncheckedCreateWithoutUlasanInput = {
@@ -461,6 +538,7 @@ export type ItemUncheckedCreateWithoutUlasanInput = {
   tersedia?: boolean
   gambar?: string | null
   dibuatPada?: Date | string
+  pemilikId?: string | null
 }
 
 export type ItemCreateOrConnectWithoutUlasanInput = {
@@ -486,9 +564,113 @@ export type ItemUpdateWithoutUlasanInput = {
   tersedia?: Prisma.BoolFieldUpdateOperationsInput | boolean
   gambar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dibuatPada?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pemilik?: Prisma.UserUpdateOneWithoutItemsNestedInput
 }
 
 export type ItemUncheckedUpdateWithoutUlasanInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  judul?: Prisma.StringFieldUpdateOperationsInput | string
+  kategori?: Prisma.EnumKategoriFieldUpdateOperationsInput | $Enums.Kategori
+  deskripsi?: Prisma.StringFieldUpdateOperationsInput | string
+  tersedia?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  gambar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dibuatPada?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pemilikId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type ItemCreateWithoutPemilikInput = {
+  judul: string
+  kategori: $Enums.Kategori
+  deskripsi: string
+  tersedia?: boolean
+  gambar?: string | null
+  dibuatPada?: Date | string
+  ulasan?: Prisma.UlasanCreateNestedManyWithoutItemInput
+}
+
+export type ItemUncheckedCreateWithoutPemilikInput = {
+  id?: number
+  judul: string
+  kategori: $Enums.Kategori
+  deskripsi: string
+  tersedia?: boolean
+  gambar?: string | null
+  dibuatPada?: Date | string
+  ulasan?: Prisma.UlasanUncheckedCreateNestedManyWithoutItemInput
+}
+
+export type ItemCreateOrConnectWithoutPemilikInput = {
+  where: Prisma.ItemWhereUniqueInput
+  create: Prisma.XOR<Prisma.ItemCreateWithoutPemilikInput, Prisma.ItemUncheckedCreateWithoutPemilikInput>
+}
+
+export type ItemCreateManyPemilikInputEnvelope = {
+  data: Prisma.ItemCreateManyPemilikInput | Prisma.ItemCreateManyPemilikInput[]
+  skipDuplicates?: boolean
+}
+
+export type ItemUpsertWithWhereUniqueWithoutPemilikInput = {
+  where: Prisma.ItemWhereUniqueInput
+  update: Prisma.XOR<Prisma.ItemUpdateWithoutPemilikInput, Prisma.ItemUncheckedUpdateWithoutPemilikInput>
+  create: Prisma.XOR<Prisma.ItemCreateWithoutPemilikInput, Prisma.ItemUncheckedCreateWithoutPemilikInput>
+}
+
+export type ItemUpdateWithWhereUniqueWithoutPemilikInput = {
+  where: Prisma.ItemWhereUniqueInput
+  data: Prisma.XOR<Prisma.ItemUpdateWithoutPemilikInput, Prisma.ItemUncheckedUpdateWithoutPemilikInput>
+}
+
+export type ItemUpdateManyWithWhereWithoutPemilikInput = {
+  where: Prisma.ItemScalarWhereInput
+  data: Prisma.XOR<Prisma.ItemUpdateManyMutationInput, Prisma.ItemUncheckedUpdateManyWithoutPemilikInput>
+}
+
+export type ItemScalarWhereInput = {
+  AND?: Prisma.ItemScalarWhereInput | Prisma.ItemScalarWhereInput[]
+  OR?: Prisma.ItemScalarWhereInput[]
+  NOT?: Prisma.ItemScalarWhereInput | Prisma.ItemScalarWhereInput[]
+  id?: Prisma.IntFilter<"Item"> | number
+  judul?: Prisma.StringFilter<"Item"> | string
+  kategori?: Prisma.EnumKategoriFilter<"Item"> | $Enums.Kategori
+  deskripsi?: Prisma.StringFilter<"Item"> | string
+  tersedia?: Prisma.BoolFilter<"Item"> | boolean
+  gambar?: Prisma.StringNullableFilter<"Item"> | string | null
+  dibuatPada?: Prisma.DateTimeFilter<"Item"> | Date | string
+  pemilikId?: Prisma.StringNullableFilter<"Item"> | string | null
+}
+
+export type ItemCreateManyPemilikInput = {
+  id?: number
+  judul: string
+  kategori: $Enums.Kategori
+  deskripsi: string
+  tersedia?: boolean
+  gambar?: string | null
+  dibuatPada?: Date | string
+}
+
+export type ItemUpdateWithoutPemilikInput = {
+  judul?: Prisma.StringFieldUpdateOperationsInput | string
+  kategori?: Prisma.EnumKategoriFieldUpdateOperationsInput | $Enums.Kategori
+  deskripsi?: Prisma.StringFieldUpdateOperationsInput | string
+  tersedia?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  gambar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dibuatPada?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ulasan?: Prisma.UlasanUpdateManyWithoutItemNestedInput
+}
+
+export type ItemUncheckedUpdateWithoutPemilikInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  judul?: Prisma.StringFieldUpdateOperationsInput | string
+  kategori?: Prisma.EnumKategoriFieldUpdateOperationsInput | $Enums.Kategori
+  deskripsi?: Prisma.StringFieldUpdateOperationsInput | string
+  tersedia?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  gambar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dibuatPada?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ulasan?: Prisma.UlasanUncheckedUpdateManyWithoutItemNestedInput
+}
+
+export type ItemUncheckedUpdateManyWithoutPemilikInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   judul?: Prisma.StringFieldUpdateOperationsInput | string
   kategori?: Prisma.EnumKategoriFieldUpdateOperationsInput | $Enums.Kategori
@@ -537,6 +719,8 @@ export type ItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   tersedia?: boolean
   gambar?: boolean
   dibuatPada?: boolean
+  pemilikId?: boolean
+  pemilik?: boolean | Prisma.Item$pemilikArgs<ExtArgs>
   ulasan?: boolean | Prisma.Item$ulasanArgs<ExtArgs>
   _count?: boolean | Prisma.ItemCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["item"]>
@@ -549,6 +733,8 @@ export type ItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   tersedia?: boolean
   gambar?: boolean
   dibuatPada?: boolean
+  pemilikId?: boolean
+  pemilik?: boolean | Prisma.Item$pemilikArgs<ExtArgs>
 }, ExtArgs["result"]["item"]>
 
 export type ItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -559,6 +745,8 @@ export type ItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   tersedia?: boolean
   gambar?: boolean
   dibuatPada?: boolean
+  pemilikId?: boolean
+  pemilik?: boolean | Prisma.Item$pemilikArgs<ExtArgs>
 }, ExtArgs["result"]["item"]>
 
 export type ItemSelectScalar = {
@@ -569,19 +757,26 @@ export type ItemSelectScalar = {
   tersedia?: boolean
   gambar?: boolean
   dibuatPada?: boolean
+  pemilikId?: boolean
 }
 
-export type ItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "judul" | "kategori" | "deskripsi" | "tersedia" | "gambar" | "dibuatPada", ExtArgs["result"]["item"]>
+export type ItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "judul" | "kategori" | "deskripsi" | "tersedia" | "gambar" | "dibuatPada" | "pemilikId", ExtArgs["result"]["item"]>
 export type ItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  pemilik?: boolean | Prisma.Item$pemilikArgs<ExtArgs>
   ulasan?: boolean | Prisma.Item$ulasanArgs<ExtArgs>
   _count?: boolean | Prisma.ItemCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type ItemIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type ItemIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type ItemIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  pemilik?: boolean | Prisma.Item$pemilikArgs<ExtArgs>
+}
+export type ItemIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  pemilik?: boolean | Prisma.Item$pemilikArgs<ExtArgs>
+}
 
 export type $ItemPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Item"
   objects: {
+    pemilik: Prisma.$UserPayload<ExtArgs> | null
     ulasan: Prisma.$UlasanPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -592,6 +787,7 @@ export type $ItemPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     tersedia: boolean
     gambar: string | null
     dibuatPada: Date
+    pemilikId: string | null
   }, ExtArgs["result"]["item"]>
   composites: {}
 }
@@ -986,6 +1182,7 @@ readonly fields: ItemFieldRefs;
  */
 export interface Prisma__ItemClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  pemilik<T extends Prisma.Item$pemilikArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Item$pemilikArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   ulasan<T extends Prisma.Item$ulasanArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Item$ulasanArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UlasanPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1023,6 +1220,7 @@ export interface ItemFieldRefs {
   readonly tersedia: Prisma.FieldRef<"Item", 'Boolean'>
   readonly gambar: Prisma.FieldRef<"Item", 'String'>
   readonly dibuatPada: Prisma.FieldRef<"Item", 'DateTime'>
+  readonly pemilikId: Prisma.FieldRef<"Item", 'String'>
 }
     
 
@@ -1277,6 +1475,10 @@ export type ItemCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions
    */
   data: Prisma.ItemCreateManyInput | Prisma.ItemCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ItemIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1347,6 +1549,10 @@ export type ItemUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many Items to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ItemIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1413,6 +1619,25 @@ export type ItemDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Limit how many Items to delete.
    */
   limit?: number
+}
+
+/**
+ * Item.pemilik
+ */
+export type Item$pemilikArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
 }
 
 /**
