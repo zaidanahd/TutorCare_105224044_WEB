@@ -34,3 +34,15 @@ export function buatItemMilik(p: Pengguna, data: MasukanItem) {
   // pemilikId selalu dari sesi, tidak pernah dari formulir
   return prisma.item.create({ data: { ...data, pemilikId: p.id } });
 }
+
+// AMAN: query builder selalu mengirim nilai sebagai parameter
+export async function cariItem(q: string) {
+  return prisma.item.findMany({
+    where: {
+      tersedia: true,
+      judul: { contains: q, mode: "insensitive" },
+    },
+    select: { id: true, judul: true, kategori: true, tersedia: true },
+    take: 50,
+  });
+}

@@ -36,7 +36,10 @@ export default async function DetailItem({
       </div>
 
       <h1 className="text-3xl font-bold text-slate-900 mb-3">{item.judul}</h1>
-      <p className="text-slate-700 leading-relaxed mb-6">{item.deskripsi}</p>
+      {/* AMAN: React meng-escape teks; baris baru diatur oleh CSS */}
+      <p className="mt-2 whitespace-pre-line leading-relaxed text-slate-700 mb-6">
+        {item.deskripsi}
+      </p>
 
       <div className="border-t border-slate-200 pt-6">
         <h2 className="text-xl font-semibold text-slate-900">

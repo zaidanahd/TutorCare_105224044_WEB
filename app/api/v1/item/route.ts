@@ -4,13 +4,26 @@ import { z } from "zod";
 import { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
 import { bacaJson, galatValidasi, problem } from "@/lib/api/problem";
+import { cariItem } from "@/lib/layanan/item";
 import { skemaItemBaru, skemaKueriItem } from "@/lib/skema";
 
-// GET /api/v1/item?halaman=1&batas=10&kategori=energi
+const skemaQ = z.string().trim().max(50, "Kata kunci maksimal 50 karakter.");
+
+// GET /api/v1/item?halaman=1&batas=10&kategori=energi atau ?q=...
 export async function GET(request: NextRequest | Request) {
-  const kueri = skemaKueriItem.safeParse(
-    Object.fromEntries(new URL(request.url).searchParams),
-  );
+  const sp = new URL(request.url).searchParams;
+  const q = sp.get("q");
+  if (q !== null) {
+    const hasilQ = skemaQ.safeParse(q);
+    if (!hasilQ.success) {
+      return problem(400, "Bad Request", {
+        detail: "Parameter pencarian tidak valid.",
+      });
+    }
+    return Response.json(await cariItem(hasilQ.data));
+  }
+
+  const kueri = skemaKueriItem.safeParse(Object.fromEntries(sp));
   if (!kueri.success) {
     return problem(400, "Bad Request", {
       detail: "Parameter kueri tidak valid.",

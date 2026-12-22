@@ -34,3 +34,16 @@ Prinsip dasar yang digunakan adalah **deny-by-default**: setiap izin yang tidak 
 2. **Data Access Layer (`lib/dal.ts`):** Memverifikasi sesi ke database via `auth.api.getSession({ headers: await headers() })` yang di-deduplikasi per request dengan `React.cache()`.
 3. **Matriks Izin & Cakupan (`lib/otorisasi.ts`):** Murni TypeScript tanpa dependensi server.
 4. **Layanan Data (`lib/layanan/item.ts`), Server Actions, dan Route Handlers:** Menegakkan `ambilSesi()`, `boleh()`, dan `cakupanItem()` langsung di setiap pintu masuk mutasi dan pembacaan data privat.
+
+## 4. Tabel Risiko OWASP Top 10:2025 & Bukti Mitigasi (Modul 11)
+
+| Kategori | Ancaman pada Produk | Kontrol Mitigasi | Bukti Sebelum | Bukti Sesudah |
+| --- | --- | --- | --- | --- |
+| **A01 Broken Access Control** | Budi mengubah item milik Ani (`id: 9`) lewat `PATCH /api/v1/item/[id]` | `ambilSesi()`, validasi Zod `z.strictObject`, `updateMany` + `pemilikId` / `ADMIN` | [`docs/bukti/a01-sebelum.txt`](bukti/a01-sebelum.txt) (`200 OK`) | [`docs/bukti/a01-sesudah.txt`](bukti/a01-sesudah.txt) (`404 Not Found`), [`tests/api/item-idor.test.ts`](../tests/api/item-idor.test.ts) |
+| **A05 Injection (SQL)** | Payload `%' OR 1=1-- ` pada pencarian `?q=` membocorkan item `tersedia = false` | Prisma `findMany` (`contains`, `mode: "insensitive"`, `take: 50`) + Zod `max(50)` | [`docs/bukti/a05-sqlsebelum.txt`](bukti/a05-sqlsebelum.txt) | [`docs/bukti/a05-sql-sesudah.txt`](bukti/a05-sql-sesudah.txt) (`[]`) |
+| **A05 Injection (XSS)** | Payload `<img src=x onerror=...>` pada deskripsi `/katalog/[id]` mengeksekusi alert | Render teks standar React `{item.deskripsi}` + `whitespace-pre-line`, tanpa `dangerouslySetInnerHTML` | [`docs/bukti/a05-xss-sebelum.png`](bukti/a05-xss-sebelum.png) (`XSS localhost`) | [`docs/bukti/a05-xss-sesudah.png`](bukti/a05-xss-sesudah.png) (teks literal) |
+| **A02 Security Misconfiguration** | 4 *security header* hilang dan `X-Powered-By: Next.js` terekspos | `poweredByHeader: false` & `headers()` (CSP, `nosniff`, `Referrer-Policy`, `Permissions-Policy`) di `next.config.ts` | [`docs/bukti/a02-sebelum.txt`](bukti/a02-sebelum.txt) (`exit 1`) | [`docs/bukti/a02-sesudah.txt`](bukti/a02-sesudah.txt) (`exit 0`) |
+| **A03 Software Supply Chain** | Potensi paket rentan atau instalasi tidak konsisten | `package-lock.json` ter-commit, `npm audit --omit=dev --audit-level=high`, `npm audit signatures` | [`docs/bukti/a03-sebelum.txt`](bukti/a03-sebelum.txt) | [`docs/bukti/a03-sesudah.txt`](bukti/a03-sesudah.txt) (`0 vulnerabilities`) |
+| **A07 Authentication Failures** | Percobaan tebak kata sandi `/api/auth/sign-in/email` tanpa batas | `rateLimit` (`enabled: true`, `window: 60`, `max: 5` pada `/sign-in/email`) di `lib/auth.ts` + pesan galat netral | [`docs/bukti/a07-sebelum.txt`](bukti/a07-sebelum.txt) (`8×401`) | [`docs/bukti/a07-sesudah.txt`](bukti/a07-sesudah.txt) (`5×401`, `3×429` + `x-retry-after: 60`) |
+| **A09 Security Logging** | Kegagalan login dan akses ditolak tidak meninggalkan jejak terstruktur | `catatKejadian` JSON satu baris & `samarkanEmail` di `lib/log-keamanan.ts` | Tidak ada log kejadian | [`docs/bukti/a09-sesudah.txt`](bukti/a09-sesudah.txt) (`login_gagal` & `akses_ditolak`) |
+
