@@ -2,7 +2,7 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Stack Teknologi
 
-- **Framework:** Next.js `16.4.1` (App Router, Server Actions, Route Handlers, Cache Components)
+- **Framework:** Next.js `16.5.1` (App Router, Server Actions, Route Handlers, Cache Components)
 - **Bahasa & Runtime:** TypeScript `^5`, Node.js 24 LTS
 - **Basis Data & ORM:** PostgreSQL, Prisma ORM `^7.10.1` (`@prisma/adapter-pg`)
 - **Validasi:** Zod `^4.6.7`
