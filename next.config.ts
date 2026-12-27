@@ -14,6 +14,8 @@ const csp = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  // standalone hanya untuk image Docker (BUILD_STANDALONE=1)
+  output: process.env.BUILD_STANDALONE === "1" ? "standalone" : undefined,
   // Opsi modul sebelumnya
   turbopack: {
     rules: {
@@ -43,6 +45,14 @@ const nextConfig: NextConfig = {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",
           },
+          ...(process.env.BETTER_AUTH_URL?.startsWith("https://")
+            ? [
+                {
+                  key: "Strict-Transport-Security",
+                  value: "max-age=63072000; includeSubDomains",
+                },
+              ]
+            : []),
         ],
       },
     ];

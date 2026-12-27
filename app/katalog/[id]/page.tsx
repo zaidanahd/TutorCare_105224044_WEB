@@ -1,25 +1,25 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { connection } from "next/server";
 import { ambilItem } from "@/lib/data";
 import { hapusItem } from "@/app/katalog/actions";
 import { hapusUlasan } from "@/app/katalog/ulasan-actions";
 import FormUlasan from "@/components/FormUlasan";
 
-export default async function DetailItem({
+async function DetailItemKonten({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
+  await connection();
   const id = Number((await params).id);
   if (!Number.isInteger(id) || id <= 0) notFound();
   const item = await ambilItem(id);
   if (!item) notFound();
 
   return (
-    <main
-      id="konten"
-      className="mx-auto max-w-3xl p-6 mt-6 bg-white rounded-2xl shadow-sm border border-slate-200"
-    >
+    <>
       <div className="flex items-center justify-between mb-4">
         <span className="text-xs font-bold uppercase tracking-wider text-blue-600 bg-blue-50 px-2.5 py-1 rounded">
           {item.kategori}
@@ -98,6 +98,25 @@ export default async function DetailItem({
           </button>
         </form>
       </div>
+    </>
+  );
+}
+
+export default function DetailItem({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  return (
+    <main
+      id="konten"
+      className="mx-auto max-w-3xl p-6 mt-6 bg-white rounded-2xl shadow-sm border border-slate-200"
+    >
+      <Suspense
+        fallback={<p className="text-sm text-slate-500">Memuat detail item...</p>}
+      >
+        <DetailItemKonten params={params} />
+      </Suspense>
     </main>
   );
 }

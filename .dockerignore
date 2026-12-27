@@ -1,0 +1,14 @@
+node_modules
+.next
+.git
+.github
+.env*
+!.env.example
+coverage
+playwright-report
+test-results
+playwright/.auth
+docs
+.lab
+Dockerfile
+compose.yaml

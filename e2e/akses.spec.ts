@@ -76,4 +76,14 @@ test.describe("kontrol akses & otorisasi E2E", () => {
 
     await context.close();
   });
+
+  test("health check /api/health mengembalikan 200 ok tanpa cache", async ({
+    request,
+  }) => {
+    const res = await request.get("/api/health");
+    expect(res.status()).toBe(200);
+    expect(res.headers()["cache-control"]).toContain("no-store");
+    const json = await res.json();
+    expect(json.status).toBe("ok");
+  });
 });

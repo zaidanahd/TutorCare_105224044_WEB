@@ -33,7 +33,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `npm run build && npx next start -p ${PORT}`,
+    command: process.env.CI
+      ? `npx next start -p ${PORT}`
+      : `npm run build && npx next start -p ${PORT}`,
     url: `${BASE_URL}/masuk`,
     timeout: 180_000,
     reuseExistingServer: !process.env.CI,
