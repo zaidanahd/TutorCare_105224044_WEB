@@ -3,7 +3,7 @@ import { z } from "zod";
 export const KATEGORI = ["energi", "lingkungan", "kampus"] as const;
 
 // Aturan field bersama: formulir Modul 5 dan API Modul 8
-export const skemaItemDasar = z.object({
+export const skemaItemDasar = z.strictObject({
   judul: z
     .string()
     .trim()
@@ -14,7 +14,8 @@ export const skemaItemDasar = z.object({
 });
 
 // POST: JSON bertipe; tersedia boleh tidak dikirim
-export const skemaItemBaru = skemaItemDasar.extend({
+export const skemaItemBaru = z.strictObject({
+  ...skemaItemDasar.shape,
   tersedia: z.boolean().default(true),
 });
 
@@ -23,8 +24,11 @@ export const skemaItem = skemaItemBaru;
 export type MasukanItem = z.infer<typeof skemaItem>;
 
 // PATCH: semua field opsional, tetapi minimal satu dikirim
-export const skemaItemUbah = skemaItemDasar
-  .extend({ tersedia: z.boolean() })
+export const skemaItemUbah = z
+  .strictObject({
+    ...skemaItemDasar.shape,
+    tersedia: z.boolean(),
+  })
   .partial()
   .refine((o) => Object.keys(o).length > 0, {
     error: "Kirim minimal satu field yang diubah.",

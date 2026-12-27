@@ -1,10 +1,13 @@
+import { Suspense } from 'react';
+import { connection } from 'next/server';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ClientCatalogSection from '@/components/ClientCatalogSection';
 import { prisma } from '@/lib/prisma';
 import { MOCK_TUTORS } from './data/mockTutors';
 
-export default async function Page() {
+async function CatalogSectionLoader() {
+  await connection();
   let tutors = [];
 
   try {
@@ -57,6 +60,11 @@ export default async function Page() {
     }));
   }
 
+  return <ClientCatalogSection initialTutors={tutors} />;
+}
+
+export default function Page() {
+
   return (
     <main className="min-h-screen bg-slate-50 flex flex-col justify-between">
       <div>
@@ -81,7 +89,15 @@ export default async function Page() {
             </div>
 
             {/* Client Interactive Section */}
-            <ClientCatalogSection initialTutors={tutors} />
+            <Suspense
+              fallback={
+                <p className="text-center text-sm text-slate-500 py-8">
+                  Memuat direktori tutor...
+                </p>
+              }
+            >
+              <CatalogSectionLoader />
+            </Suspense>
           </div>
         </section>
       </div>

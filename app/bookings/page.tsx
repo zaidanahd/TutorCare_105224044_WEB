@@ -1,11 +1,13 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import Link from 'next/link';
+import { connection } from 'next/server';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { prisma } from '@/lib/prisma';
 import BookingRowItem from './BookingRowItem';
 
-export default async function ManajemenBookingPage() {
+async function DaftarBooking() {
+  await connection();
   const bookings = await prisma.booking.findMany({
     include: {
       tutor: true,
@@ -13,6 +15,41 @@ export default async function ManajemenBookingPage() {
     orderBy: { createdAt: 'desc' },
   });
 
+  return (
+    <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-200">
+      <div className="flex justify-between items-center mb-6 pb-4 border-b border-slate-100">
+        <span className="text-sm font-bold text-slate-700">
+          Total Reservasi: {bookings.length} Sesi Terjadwal
+        </span>
+        <span className="text-xs text-slate-500">
+          Operasi Lengkap: Read, Update Status, & Delete
+        </span>
+      </div>
+
+      {bookings.length > 0 ? (
+        <div className="divide-y divide-slate-100">
+          {bookings.map((booking) => (
+            <BookingRowItem key={booking.id} booking={booking} />
+          ))}
+        </div>
+      ) : (
+        <div className="text-center py-16">
+          <p className="text-slate-500 font-medium text-sm">
+            Belum ada data pemesanan di database.
+          </p>
+          <Link
+            href="/tutors"
+            className="inline-block mt-4 text-xs font-bold text-blue-600 hover:underline"
+          >
+            Pilih tutor dan buat reservasi sekarang →
+          </Link>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function ManajemenBookingPage() {
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col justify-between">
       <div>
@@ -40,37 +77,15 @@ export default async function ManajemenBookingPage() {
             </Link>
           </div>
 
-          {/* Tabel / Daftar Pemesanan */}
-          <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-200">
-            <div className="flex justify-between items-center mb-6 pb-4 border-b border-slate-100">
-              <span className="text-sm font-bold text-slate-700">
-                Total Reservasi: {bookings.length} Sesi Terjadwal
-              </span>
-              <span className="text-xs text-slate-500">
-                Operasi Lengkap: Read, Update Status, & Delete
-              </span>
-            </div>
-
-            {bookings.length > 0 ? (
-              <div className="divide-y divide-slate-100">
-                {bookings.map((booking) => (
-                  <BookingRowItem key={booking.id} booking={booking} />
-                ))}
+          <Suspense
+            fallback={
+              <div className="bg-white rounded-3xl p-8 shadow-xl border border-slate-200 text-sm text-slate-500">
+                Memuat daftar reservasi...
               </div>
-            ) : (
-              <div className="text-center py-16">
-                <p className="text-slate-500 font-medium text-sm">
-                  Belum ada data pemesanan di database.
-                </p>
-                <Link
-                  href="/tutors"
-                  className="inline-block mt-4 text-xs font-bold text-blue-600 hover:underline"
-                >
-                  Pilih tutor dan buat reservasi sekarang →
-                </Link>
-              </div>
-            )}
-          </div>
+            }
+          >
+            <DaftarBooking />
+          </Suspense>
         </div>
       </div>
 

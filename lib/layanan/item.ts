@@ -14,12 +14,19 @@ export async function daftarItemPublik() {
   return { items, diambilPada: new Date().toISOString() };
 }
 
-// Data berkepemilikan (Modul 10)
+// Data berkepemilikan (Modul 10 & 12)
 export function daftarItemMilik(p: Pengguna) {
   return prisma.item.findMany({
     where: cakupanItem(p),
     select: { id: true, judul: true, kategori: true, tersedia: true },
     orderBy: { id: "desc" },
+  });
+}
+
+export function ambilItemMilik(p: Pengguna, id: number) {
+  return prisma.item.findFirst({
+    where: { id, ...cakupanItem(p) },
+    select: { id: true, judul: true, kategori: true, tersedia: true, pemilikId: true },
   });
 }
 

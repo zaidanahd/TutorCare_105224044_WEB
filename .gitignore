@@ -33,6 +33,7 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 !.env.example
+!.env.test.example
 
 # vercel
 .vercel
@@ -45,3 +46,9 @@ next-env.d.ts
 /generated/prisma
 
 .lab/
+
+# Modul 12: artefak pengujian dan sesi Playwright (tidak pernah di-commit)
+.vitest/
+test-results/
+playwright-report/
+playwright/.auth/
