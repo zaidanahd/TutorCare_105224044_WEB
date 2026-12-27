@@ -1,16 +1,18 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { connection } from 'next/server';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { prisma } from '@/lib/prisma';
 import { deleteTutorAction } from '../actions';
 
-export default async function HalamanDetailTutor({
+async function DetailTutorContent({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
+  await connection();
   const { id } = await params;
   const tutorId = parseInt(id, 10);
 
@@ -34,11 +36,7 @@ export default async function HalamanDetailTutor({
   const deleteTutorWithId = deleteTutorAction.bind(null, tutor.id);
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col justify-between">
-      <div>
-        <Navbar />
-
-        <div className="container mx-auto px-4 py-10 max-w-4xl">
+    <div className="container mx-auto px-4 py-10 max-w-4xl">
           <Link
             href="/tutors"
             className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-blue-600 transition mb-6"
@@ -190,6 +188,27 @@ export default async function HalamanDetailTutor({
             )}
           </div>
         </div>
+  );
+}
+
+export default function HalamanDetailTutor({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  return (
+    <div className="min-h-screen bg-slate-50 flex flex-col justify-between">
+      <div>
+        <Navbar />
+        <Suspense
+          fallback={
+            <div className="container mx-auto px-4 py-10 max-w-4xl text-sm text-slate-500">
+              Memuat profil pengajar...
+            </div>
+          }
+        >
+          <DetailTutorContent params={params} />
+        </Suspense>
       </div>
 
       <Footer />

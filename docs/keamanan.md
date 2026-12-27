@@ -47,3 +47,18 @@ Prinsip dasar yang digunakan adalah **deny-by-default**: setiap izin yang tidak 
 | **A07 Authentication Failures** | Percobaan tebak kata sandi `/api/auth/sign-in/email` tanpa batas | `rateLimit` (`enabled: true`, `window: 60`, `max: 5` pada `/sign-in/email`) di `lib/auth.ts` + pesan galat netral | [`docs/bukti/a07-sebelum.txt`](bukti/a07-sebelum.txt) (`8×401`) | [`docs/bukti/a07-sesudah.txt`](bukti/a07-sesudah.txt) (`5×401`, `3×429` + `x-retry-after: 60`) |
 | **A09 Security Logging** | Kegagalan login dan akses ditolak tidak meninggalkan jejak terstruktur | `catatKejadian` JSON satu baris & `samarkanEmail` di `lib/log-keamanan.ts` | Tidak ada log kejadian | [`docs/bukti/a09-sesudah.txt`](bukti/a09-sesudah.txt) (`login_gagal` & `akses_ditolak`) |
 
+## 5. Verifikasi Pengujian Otomatis & Audit Dependensi (Modul 12)
+
+- **Unit Test Matriks Otorisasi ([`lib/otorisasi.test.ts`](../lib/otorisasi.test.ts)):** Memverifikasi `PENGGUNA` hanya diizinkan pada `item:buat` (`true`) dan ditolak pada `item:kelola-semua`, `pengguna:lihat`, serta `pengguna:ubah-peran` (`false`), sementara `ADMIN` diizinkan untuk seluruh izin dan cakupan `{}` vs `{ pemilikId: p.id }` (3/3 lulus).
+- **Unit Test Server Action ([`app/dasbor/actions.test.ts`](../app/dasbor/actions.test.ts)):** Memastikan `buatItem` dan `hapusItem` menolak permintaan tanpa sesi serta mengabaikan field `pemilikId` yang disisipkan melalui `FormData` (7/7 lulus).
+- **Integration Test DAL ([`tests/integrasi/dal-item.test.ts`](../tests/integrasi/dal-item.test.ts)):** Memverifikasi kueri PostgreSQL uji (`produk_uji`) membatasi `daftarItemMilik`, `ambilItemMilik`, dan `hapusItemMilik` berdasarkan `pemilikId` (4/4 lulus).
+- **End-to-End Test Akses Tidak Sah ([`e2e/akses.spec.ts`](../e2e/akses.spec.ts)):** Memastikan di peramban nyata (`http://localhost:3100`):
+  - Tamu mengakses `/dasbor` & `/katalog/tambah` -> dialihkan ke `/masuk`.
+  - Tamu memanggil `GET /api/v1/pengguna` & `PATCH /api/v1/item/9001` -> `401`.
+  - `PENGGUNA` memanggil `GET /api/v1/pengguna` -> `403` tanpa membocorkan email pengguna lain.
+  - `pengguna1` mengakses item `9002` milik `pengguna2` (`GET`, `PATCH`, `DELETE`) -> `404` tanpa membocorkan judul `"Item Uji Dua"`.
+  - `ADMIN` mengakses `GET /api/v1/pengguna` dan `GET /api/v1/item/9002` -> `200` (kontrol positif).
+- **Cakupan Kode (`npm run test:cakupan`):** `91.25%` Lines, `83.33%` Branches, `91.66%` Functions (`11` berkas, `57` uji lulus; `lib/otorisasi.ts` & `lib/skema.ts` `100%`).
+- **Audit Dependensi Produksi ([`docs/bukti/audit-modul-12.txt`](bukti/audit-modul-12.txt)):** `npm audit --omit=dev --audit-level=high` -> `found 0 vulnerabilities` (kode keluar `0`), didukung pembaruan berkala via [`.github/dependabot.yml`](../.github/dependabot.yml).
+
+
